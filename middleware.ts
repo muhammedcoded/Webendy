@@ -1,0 +1,88 @@
+import { createServerClient } from '@supabase/ssr';
+import { NextResponse, type NextRequest } from 'next/server';
+import type { AppRole } from '@/lib/auth/roles';
+
+const roleHome = (role: string | null | undefined) => {
+  if (role === 'advertiser') return '/advertiser';
+  if (role === 'finance_admin') return '/backoffice/finance';
+  if (['super_admin', 'manager', 'support_admin'].includes(role || '')) return '/backoffice';
+  return '/dashboard';
+};
+
+export async function middleware(request: NextRequest) {
+  let response = NextResponse.next({ request });
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const path = request.nextUrl.pathname;
+  const protectedPath = path.startsWith('/dashboard') || path.startsWith('/advertiser') || path.startsWith('/backoffice');
+  const loginPath = path === '/login' || path === '/advertiser/login' || path === '/backoffice/login';
+
+  // Public pages remain available before Supabase is configured, but protected areas fail closed.
+  if (!url || !key) {
+    if (protectedPath && !loginPath) {
+      const target = new URL('/login', request.url);
+      target.searchParams.set('reason', 'configuration');
+      return NextResponse.redirect(target);
+    }
+    return response;
+  }
+
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll: () => request.cookies.getAll(),
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
+        response = NextResponse.next({ request });
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options));
+      },
+    },
+  });
+
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) {
+    if (!protectedPath || loginPath) return response;
+    const target = new URL(path.startsWith('/backoffice') ? '/backoffice/login' : '/login', request.url);
+    target.searchParams.set('next', path);
+    return NextResponse.redirect(target);
+  }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('primary_role, account_status')
+    .eq('id', user.id)
+    .maybeSingle();
+
+  const role = (profile?.primary_role || user.user_metadata?.role || 'tasker') as AppRole;
+  const active = profile?.account_status ? profile.account_status === 'active' : true;
+  if (!active) {
+    await supabase.auth.signOut();
+    return NextResponse.redirect(new URL('/login?reason=account-disabled', request.url));
+  }
+
+  if (loginPath) return NextResponse.redirect(new URL(roleHome(role), request.url));
+  if (path.startsWith('/backoffice')) {
+    if (!['super_admin', 'finance_admin', 'manager', 'support_admin'].includes(role)) {
+      return NextResponse.redirect(new URL(roleHome(role), request.url));
+    }
+    if (role === 'finance_admin' && !path.startsWith('/backoffice/finance') && !path.startsWith('/backoffice/notifications') && !path.startsWith('/backoffice/login')) {
+      return NextResponse.redirect(new URL('/backoffice/finance', request.url));
+    }
+    if (role === 'manager' && (path.startsWith('/backoffice/admins') || path.startsWith('/backoffice/settings') || path.startsWith('/backoffice/finance'))) {
+      return NextResponse.redirect(new URL('/backoffice', request.url));
+    }
+    if (role === 'support_admin' && !(path.startsWith('/backoffice/users') || path.startsWith('/backoffice/support') || path.startsWith('/backoffice/notifications') || path.startsWith('/backoffice/audit-logs'))) {
+      return NextResponse.redirect(new URL('/backoffice/support', request.url));
+    }
+  }
+  if (path.startsWith('/advertiser') && role !== 'advertiser' && role !== 'super_admin') {
+    return NextResponse.redirect(new URL(roleHome(role), request.url));
+  }
+  if (path.startsWith('/dashboard') && !['tasker', 'customer'].includes(role)) {
+    return NextResponse.redirect(new URL(roleHome(role), request.url));
+  }
+  return response;
+}
+
+export const config = {
+  matcher: ['/dashboard/:path*', '/advertiser/:path*', '/backoffice/:path*', '/login', '/backoffice/login', '/advertiser/login'],
+};

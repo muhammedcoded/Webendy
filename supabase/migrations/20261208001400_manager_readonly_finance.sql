@@ -1,0 +1,10 @@
+begin;
+drop policy if exists ledger_read_owner_or_finance on public.wallet_ledger;
+create policy ledger_read_owner_or_finance on public.wallet_ledger for select using (user_id=auth.uid() or public.has_role(array['finance_admin','super_admin','manager']::public.app_role[]));
+drop policy if exists withdrawals_owner_or_finance on public.withdrawal_requests;
+create policy withdrawals_owner_or_finance on public.withdrawal_requests for select using (user_id=auth.uid() or public.has_role(array['finance_admin','super_admin','manager']::public.app_role[]));
+drop policy if exists payment_transactions_owner_or_finance on public.payment_transactions;
+create policy payment_transactions_owner_or_finance on public.payment_transactions for select using (user_id=auth.uid() or public.has_role(array['finance_admin','super_admin','manager']::public.app_role[]));
+drop policy if exists bank_accounts_owner_or_finance on public.bank_accounts;
+create policy bank_accounts_owner_or_finance on public.bank_accounts for select using (user_id=auth.uid() or public.has_role(array['finance_admin','super_admin','manager']::public.app_role[]));
+commit;
