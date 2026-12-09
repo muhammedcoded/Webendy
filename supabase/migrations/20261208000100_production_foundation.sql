@@ -127,7 +127,7 @@ insert into public.platform_settings(key,value,description) values
  ('vat_bps','750','VAT: 7.5%, applied according to configured invoice rules.'),
  ('currency','"NGN"','Platform settlement currency.'),
  ('tasker_starter_monthly_kobo','500000','Starter membership: ₦5,000 monthly.'),
- ('tasker_premium_monthly_kobo','1000000','Premium membership: ₦10,000 monthly.')
+ ('tasker_premium_monthly_kobo','1500000','Premium membership: ₦15,000 monthly.')
 on conflict(key) do nothing;
 
 create table if not exists public.task_catalog (
@@ -191,8 +191,8 @@ create table if not exists public.subscription_plans (
   created_at timestamptz not null default now()
 );
 insert into public.subscription_plans(code,name,amount_kobo,interval_unit,product_limit,features) values
- ('tasker_starter_monthly','Starter Tasker / Online Shop Space',500000,'month',20,'{"eligible_tasks":true,"affiliate_earnings":true,"basic_shop_customisation":true}'::jsonb),
- ('tasker_premium_monthly','Premium Tasker / Online Shop Space',1000000,'month',null,'{"eligible_tasks":true,"premium_tasks":true,"affiliate_earnings":true,"advanced_shop_customisation":true}'::jsonb)
+ ('tasker_starter_monthly','Tasker Starter',500000,'month',20,'{"eligible_tasks":true,"affiliate_earnings":true,"basic_shop_customisation":true}'::jsonb),
+ ('tasker_premium_monthly','Tasker Premium',1500000,'month',null,'{"eligible_tasks":true,"premium_tasks":true,"affiliate_earnings":true,"advanced_shop_customisation":true}'::jsonb)
 on conflict(code) do nothing;
 
 create table if not exists public.user_subscriptions (

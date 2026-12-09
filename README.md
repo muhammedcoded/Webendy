@@ -93,6 +93,7 @@ Open **SQL Editor → New query**. Run each file in this order:
 20. `supabase/migrations/20261208002000_user_saved_items.sql`
 21. `supabase/migrations/20261208002100_single_active_tasker_subscription.sql`
 22. `supabase/migrations/20261208002200_workflow_notifications.sql`
+23. `supabase/migrations/20261208002300_tasker_premium_price.sql`
 
 Run each migration once, in order. If a migration errors, stop and send the complete error before running later files. Do not repeatedly run a partially failed migration without checking which statements committed.
 
@@ -154,7 +155,7 @@ Configure `task_catalog.tasker_reward_kobo` in Backoffice → Tasks & Earnings �
 - One withdrawal request per user per weekly cycle
 - Separate task and affiliate wallets
 - Tasker Starter: ₦5,000 monthly
-- Tasker Premium: ₦10,000 monthly
+- Tasker Premium: ₦15,000 monthly
 - Advertiser platform fee: 5%
 - VAT setting: 7.5%
 - Task earnings cap: ₦6,500, enforcement period requires confirmation
