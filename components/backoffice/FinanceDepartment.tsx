@@ -5,6 +5,9 @@ import {Activity,ArrowUpRight,Wallet,Clock3,CheckCircle2,Download,Search,Calenda
 import * as XLSX from 'xlsx';
 import {createClient} from '@/lib/supabase/client';
 
+type QueryRow = Record<string, any>;
+const queryRows = (value: unknown): QueryRow[] => Array.isArray(value) ? value as QueryRow[] : [];
+
 type PayoutStatus='Pending'|'Processing'|'Paid'|'Failed'|'Cancelled'|'Rejected';
 type Payout={id:string;reference:string;username:string;name:string;kind:'Affiliate'|'Task'|'Task + Affiliate';amount:number;bank:string;account:string;status:PayoutStatus;date:string;userId:string};
 type DataRow={id:string;cells:string[]};
@@ -25,16 +28,16 @@ export default function FinanceDepartment({section='overview'}:{section?:string}
   supabase.from('campaigns').select('id,budget_kobo,platform_fee_kobo,vat_kobo,spent_kobo').limit(1000),
  ]);
  if(payoutError)throw payoutError;
- const userIds=[...new Set([...(payoutData||[]).map(x=>x.user_id),...(ledgerData||[]).map(x=>x.user_id),...(earningData||[]).map(x=>x.user_id),...(paymentData||[]).map(x=>x.user_id),...(subscriptionData||[]).map(x=>x.user_id),...(refundData||[]).map(x=>x.requested_by),...(bankData||[]).map(x=>x.user_id)])];
- const bankIds=[...new Set((payoutData||[]).map(x=>x.bank_account_id))];
+ const userIds=[...new Set([...queryRows(payoutData).map(x=>x.user_id),...queryRows(ledgerData).map(x=>x.user_id),...queryRows(earningData).map(x=>x.user_id),...queryRows(paymentData).map(x=>x.user_id),...queryRows(subscriptionData).map(x=>x.user_id),...queryRows(refundData).map(x=>x.requested_by),...queryRows(bankData).map(x=>x.user_id)])];
+ const bankIds=[...new Set(queryRows(payoutData).map(x=>x.bank_account_id))];
  const [{data:profiles},{data:banks},{data:plans}] = await Promise.all([
   userIds.length?supabase.from('profiles').select('id,username,full_name').in('id',userIds):Promise.resolve({data:[]}),
   bankIds.length?supabase.from('bank_accounts').select('id,bank_name,account_number_last4').in('id',bankIds):Promise.resolve({data:[]}),
   supabase.from('subscription_plans').select('id,name'),
  ]);
- const profileMap=new Map((profiles||[]).map(x=>[x.id,x]));const bankMap=new Map((banks||[]).map(x=>[x.id,x]));const planMap=new Map((plans||[]).map(x=>[x.id,x.name]));
- setRows((payoutData||[]).map(x=>{const p=profileMap.get(x.user_id);const b=bankMap.get(x.bank_account_id);return{id:x.id,reference:x.payout_reference,username:p?.username?'@'+p.username:'User',name:p?.full_name||'Account holder',kind:x.wallet_type==='affiliate'?'Affiliate':x.wallet_type==='combined'?'Task + Affiliate':'Task',amount:Number(x.amount_kobo)/100,bank:b?.bank_name||'Bank unavailable',account:b?.account_number_last4?'•••• '+b.account_number_last4:'Not available',status:titleCase(x.status) as PayoutStatus,date:x.requested_at?.slice(0,10)||'',userId:x.user_id}}));
- setLedger(ledgerData||[]);setEarnings(earningData||[]);setPayments(paymentData||[]);setSubscriptions((subscriptionData||[]).map(x=>({...x,plan_name:planMap.get(x.plan_id)||'Subscription plan'})));setRefunds(refundData||[]);setCampaigns(campaignData||[]);setBankAccounts((bankData||[]).map(x=>({...x,username:profileMap.get(x.user_id)?.username||'User',full_name:profileMap.get(x.user_id)?.full_name||'Account holder'})));
+ const profileMap=new Map(queryRows(profiles).map(x=>[String(x.id),x] as const));const bankMap=new Map(queryRows(banks).map(x=>[String(x.id),x] as const));const planMap=new Map(queryRows(plans).map(x=>[String(x.id),x.name] as const));
+ setRows(queryRows(payoutData).map(x=>{const p=profileMap.get(String(x.user_id));const b=bankMap.get(String(x.bank_account_id));return{id:x.id,reference:x.payout_reference,username:p?.username?'@'+p.username:'User',name:p?.full_name||'Account holder',kind:x.wallet_type==='affiliate'?'Affiliate':x.wallet_type==='combined'?'Task + Affiliate':'Task',amount:Number(x.amount_kobo)/100,bank:b?.bank_name||'Bank unavailable',account:b?.account_number_last4?'•••• '+b.account_number_last4:'Not available',status:titleCase(x.status) as PayoutStatus,date:x.requested_at?.slice(0,10)||'',userId:x.user_id}}));
+ setLedger(queryRows(ledgerData));setEarnings(queryRows(earningData));setPayments(queryRows(paymentData));setSubscriptions(queryRows(subscriptionData).map(x=>({...x,plan_name:planMap.get(String(x.plan_id))||'Subscription plan'})));setRefunds(queryRows(refundData));setCampaigns(queryRows(campaignData));setBankAccounts(queryRows(bankData).map(x=>({...x,username:profileMap.get(String(x.user_id))?.username||'User',full_name:profileMap.get(String(x.user_id))?.full_name||'Account holder'})));
  }catch(e){console.error('Finance data load failed',e);notify(e instanceof Error?e.message:'Unable to load finance records.')}finally{setLoading(false)}},[]);
  useEffect(()=>{load()},[load]);
  const today=new Date();const startWeek=new Date(today);startWeek.setDate(today.getDate()-((today.getDay()+6)%7));const weekISO=startWeek.toISOString().slice(0,10);

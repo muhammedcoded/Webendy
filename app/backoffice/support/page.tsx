@@ -6,7 +6,8 @@ type Ticket={id:string,ticket_number:string,user_id:string,subject:string,catego
 type TicketRow={id:string,ticket_number:string,user_id:string,subject:string,category:string|null,priority:string,status:string,created_at:string};
 type ProfileRow={id:string,full_name:string|null,username?:string|null,primary_role?:string|null};
 type MessageRow={id:string,sender_id:string,body:string,created_at:string};
-export default function SupportPage(){const[tickets,setTickets]=useState<Ticket[]>([]);const[selected,setSelected]=useState<Ticket|null>(null);const[messages,setMessages]=useState<any[]>([]);const[reply,setReply]=useState('');const[filter,setFilter]=useState('All');const[query,setQuery]=useState('');const[busy,setBusy]=useState(false);const[loading,setLoading]=useState(true);const[notice,setNotice]=useState('');
+type SupportMessageView = MessageRow & { sender: string };
+export default function SupportPage(){const[tickets,setTickets]=useState<Ticket[]>([]);const[selected,setSelected]=useState<Ticket|null>(null);const[messages,setMessages]=useState<SupportMessageView[]>([]);const[reply,setReply]=useState('');const[filter,setFilter]=useState('All');const[query,setQuery]=useState('');const[busy,setBusy]=useState(false);const[loading,setLoading]=useState(true);const[notice,setNotice]=useState('');
  const load=useCallback(async()=>{setLoading(true);try{const s=createClient();const{data,error}=await s.from('support_tickets').select('id,ticket_number,user_id,subject,category,priority,status,created_at').order('created_at',{ascending:false}).limit(500);if(error)throw error;const ids=[...new Set((data||[]).map((x:TicketRow)=>x.user_id))];let profiles: ProfileRow[] = [];
  if (ids.length) {
    const profileResult = await s.from('profiles').select('id,full_name,username').in('id',ids);
@@ -20,7 +21,7 @@ export default function SupportPage(){const[tickets,setTickets]=useState<Ticket[
    user_name: profileMap.get(row.user_id)?.full_name || profileMap.get(row.user_id)?.username || 'User'
  })));}catch(e){setNotice(e instanceof Error?e.message:'Unable to load support tickets.')}finally{setLoading(false)}},[]);
  useEffect(()=>{load()},[load]);
- async function openTicket(ticket:Ticket){setSelected(ticket);const s=createClient();const{data,error}=await s.from('support_messages').select('id,sender_id,body,created_at').eq('ticket_id',ticket.id).order('created_at');if(error){setNotice(error.message);return;}const ids=[...new Set((data||[]).map((x:MessageRow)=>x.sender_id))];let profiles: ProfileRow[] = [];
+ async function openTicket(ticket:Ticket){setSelected(ticket);const s=createClient();const{data,error}=await s.from('support_messages').select('id,sender_id,body,created_at').eq('ticket_id',ticket.id).order('created_at');if(error){setNotice(error.message);return;}const messageRows=(data ?? []) as MessageRow[];const ids=[...new Set(messageRows.map((row:MessageRow)=>row.sender_id))];let profiles: ProfileRow[] = [];
  if (ids.length) {
    const profileResult = await s.from('profiles').select('id,full_name,primary_role').in('id',ids);
    if (profileResult.error) throw profileResult.error;
@@ -28,7 +29,7 @@ export default function SupportPage(){const[tickets,setTickets]=useState<Ticket[
  }
  const profileMap = new Map<string, ProfileRow>();
  for (const profile of profiles) profileMap.set(profile.id, profile);
- setMessages((data || []).map((row: MessageRow) => ({
+ setMessages(messageRows.map((row: MessageRow) => ({
    ...row,
    sender: profileMap.get(row.sender_id)?.full_name || profileMap.get(row.sender_id)?.primary_role || 'User'
  })));}
