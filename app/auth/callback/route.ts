@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
   }
 
   const { data: { user } } = await supabase.auth.getUser();
-  if (next === '/reset-password') return NextResponse.redirect(new URL('/reset-password', origin), { headers: response.headers });
+  if (next === '/reset-password' || user?.invited_at) return NextResponse.redirect(new URL('/reset-password?invite=1', origin), { headers: response.headers });
   if (user) {
     const { data: profile } = await supabase.from('profiles').select('primary_role,account_status').eq('id', user.id).maybeSingle();
     if (profile?.account_status === 'active') return NextResponse.redirect(new URL(roleHome(profile.primary_role), origin), { headers: response.headers });
