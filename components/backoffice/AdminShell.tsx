@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useState,useEffect,type ReactNode} from 'react';
 import {useRouter} from 'next/navigation';
-import {Activity, Bell, BriefcaseBusiness, Building2, ChevronDown, CircleHelp, CreditCard, FileBarChart, Gift, LayoutDashboard, Menu, MessageSquare, Moon, Package, Settings, ShieldCheck, SlidersHorizontal, Wallet, Users, X, Megaphone, ClipboardList, HandCoins, LogOut, TrendingUp, ReceiptText, Landmark, Download} from 'lucide-react';
+import {Activity, Bell, Newspaper, BriefcaseBusiness, Building2, ChevronDown, CircleHelp, CreditCard, FileBarChart, Gift, LayoutDashboard, Menu, MessageSquare, Moon, Package, Settings, ShieldCheck, SlidersHorizontal, Wallet, Users, X, Megaphone, ClipboardList, HandCoins, LogOut, TrendingUp, ReceiptText, Landmark, Download} from 'lucide-react';
 import Logo from '@/components/Logo';
 import {createClient} from '@/lib/supabase/client';
 const nav=[
@@ -12,6 +12,7 @@ const nav=[
  {label:'Businesses',href:'/backoffice/businesses',icon:Building2},
  {label:'Products',href:'/backoffice/products',icon:Package},
   {label:'Tasks & Earnings',href:'/backoffice/tasks',icon:ClipboardList},
+ {label:'News & Feeds',href:'/backoffice/news',icon:Newspaper},
  {label:'Referrals',href:'/backoffice/reports/referrals',icon:Gift},
  {label:'Promotion / Ads',href:'/backoffice/promotions',icon:Megaphone},
  {label:'Wallets & Transactions',href:'/backoffice/reports/transactions',icon:Wallet},
@@ -40,7 +41,7 @@ export default function AdminShell({children}:{children:ReactNode}){
  useEffect(()=>{let alive=true; (async()=>{try{const supabase=createClient();const{data:{user}}=await supabase.auth.getUser();if(!user)return;const{data:profile}=await supabase.from('profiles').select('primary_role,email').eq('id',user.id).maybeSingle();if(alive&&profile){setAdminRole(String(profile.primary_role).replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()));setAdminEmail(profile.email||user.email||'');}}catch{}})();return()=>{alive=false}},[]);
  const financeOnly=adminRole.toLowerCase()==='finance admin';const taskUploaderOnly=adminRole.toLowerCase()==='task uploader';
  const financeLabels=['Finance Dashboard','Payout Requests','Affiliate Earnings','Task Earnings','Revenue','Finance Subscriptions','Finance Transactions','Refunds','Bank Accounts','Finance Reports','User Payout History','Finance Exports'];
- const roleKey=adminRole.toLowerCase();const visibleNav=!adminRole?[]:taskUploaderOnly?nav.filter(item=>['Tasks & Earnings','Promotion / Ads','Notifications'].includes(item.label)):financeOnly?nav.filter(item=>financeLabels.includes(item.label)):roleKey==='support admin'?nav.filter(item=>['Users','Support','Notifications'].includes(item.label)):roleKey==='manager'?nav.filter(item=>!['Admin Users & Roles','Platform Settings',...financeLabels].includes(item.label)):nav;
+ const roleKey=adminRole.toLowerCase();const visibleNav=!adminRole?[]:taskUploaderOnly?nav.filter(item=>['Tasks & Earnings','Promotion / Ads','News & Feeds','Notifications'].includes(item.label)):financeOnly?nav.filter(item=>financeLabels.includes(item.label)):roleKey==='support admin'?nav.filter(item=>['Users','Support','Notifications'].includes(item.label)):roleKey==='manager'?nav.filter(item=>!['Admin Users & Roles','Platform Settings',...financeLabels].includes(item.label)):nav;
  async function logout(){const supabase=createClient();await supabase.auth.signOut();router.replace('/backoffice/login');router.refresh();}
  const active=(href:string)=>href==='/backoffice'?pathname==='/backoffice':href==='/backoffice/finance'?pathname===href:pathname===href||pathname.startsWith(href+'/')||(href==='/backoffice/reports/earnings'&&pathname.startsWith('/backoffice/reports'));
  return <div className={`admin-app ${dark?'admin-dark':''}`}>

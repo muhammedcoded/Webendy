@@ -5,43 +5,42 @@ import { roleHome } from '@/lib/auth/roles';
 export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get('code');
-  const next = requestUrl.searchParams.get('next');
   const errorCode = requestUrl.searchParams.get('error_code');
   const errorDescription = requestUrl.searchParams.get('error_description');
   const origin = (process.env.NEXT_PUBLIC_APP_URL || requestUrl.origin).replace(/\/$/, '');
+  const redirect = (path: string) => NextResponse.redirect(new URL(path, origin));
 
-  if (errorCode || errorDescription) {
-    const failed = new URL('/login', origin);
-    failed.searchParams.set('reason', 'email-link');
-    return NextResponse.redirect(failed);
-  }
+  if (errorCode || errorDescription) return redirect('/login?reason=email-link');
+  if (!code) return redirect('/login?reason=invalid-link');
 
-  if (!code) return NextResponse.redirect(new URL('/login?reason=invalid-link', origin));
-
-  const response = NextResponse.redirect(new URL('/dashboard', origin));
+  const cookieResponse = NextResponse.next();
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       cookies: {
         getAll: () => request.cookies.getAll(),
-        setAll: values => values.forEach(({ name, value, options }) => response.cookies.set(name, value, options)),
+        setAll: values => values.forEach(({ name, value, options }) => cookieResponse.cookies.set(name, value, options)),
       },
     },
   );
 
-  const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
-  if (exchangeError) {
-    const failed = new URL('/login', origin);
-    failed.searchParams.set('reason', 'verification-failed');
-    return NextResponse.redirect(failed);
-  }
+  const { error } = await supabase.auth.exchangeCodeForSession(code);
+  if (error) return redirect('/login?reason=verification-failed');
 
   const { data: { user } } = await supabase.auth.getUser();
-  if (next === '/reset-password' || user?.invited_at) return NextResponse.redirect(new URL('/reset-password?invite=1', origin), { headers: response.headers });
+  let destination = '/login?verified=1';
   if (user) {
     const { data: profile } = await supabase.from('profiles').select('primary_role,account_status').eq('id', user.id).maybeSingle();
-    if (profile?.account_status === 'active') return NextResponse.redirect(new URL(roleHome(profile.primary_role), origin), { headers: response.headers });
+    const staffRoles = ['finance_admin', 'manager', 'support_admin', 'task_uploader'];
+    if (profile?.account_status === 'pending_verification' && staffRoles.includes(profile.primary_role || '')) {
+      destination = '/reset-password?invite=1';
+    } else if (profile?.account_status === 'active') {
+      destination = roleHome(profile.primary_role);
+    }
   }
-  return NextResponse.redirect(new URL('/login?verified=1', origin), { headers: response.headers });
+
+  const finalResponse = NextResponse.redirect(new URL(destination, origin));
+  cookieResponse.cookies.getAll().forEach(cookie => finalResponse.cookies.set(cookie));
+  return finalResponse;
 }
