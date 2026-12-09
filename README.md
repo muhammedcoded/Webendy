@@ -239,3 +239,28 @@ After setting variables, deploy/redeploy the service. Configure Supabase Auth SM
 10. **Final QA:** Test every role using separate accounts in Supabase staging, including RLS, Paystack test payments, duplicate webhooks, failed/reversed transfers, wallet balances, referrals, campaign spend and task approvals.
 
 Do not announce the platform as fully live until build verification, SQL migrations, staging tests, email delivery and payment reconciliation are complete.
+
+## December 9 platform task and Task Uploader update
+
+After deploying the application update, run these two migrations in order in the Supabase SQL Editor:
+
+1. `supabase/migrations/20261209000050_task_uploader_role.sql`
+2. `supabase/migrations/20261209000100_platform_tasks_and_task_uploader.sql`
+
+The first migration adds the `Task Uploader` staff role. The second adds Webendy-created platform tasks, one-time per-account task assignments, subscription checks at the database level, review-before-credit rewards, and task catalogue activation/reward controls. The second migration also sets an initial tasker reward for preloaded advertiser task types that previously had a zero reward. Review those rates in Backoffice before accepting live advertiser campaigns.
+
+### Required Railway URL setting
+
+Set `NEXT_PUBLIC_APP_URL` to the canonical production URL, with no trailing slash, for example `https://webendy-production.up.railway.app`. This value is used when signup, password reset and staff invitation links are generated. After changing it, redeploy the service and request a fresh confirmation email. In Supabase Authentication URL Configuration, set the Site URL to the same production URL and allow `/auth/callback` as a redirect URL.
+
+### Paystack
+
+The current checkout flow initializes payments server-side using `PAYSTACK_SECRET_KEY` and `NEXT_PUBLIC_APP_URL`. A separate public Paystack key is not required for the redirect-based checkout used by this application. Keep the secret key private in Railway Variables.
+
+### Video task verification note
+
+Video tasks embed the supplied YouTube video and show a session timer before allowing submission. The timer is a client-side activity signal, not cryptographic proof of attentive viewing or a guarantee of third-party platform engagement. Video submissions remain subject to manual review before rewards are credited.
+
+### Staff access
+
+Super Admin can invite Finance Admin and Task Uploader staff from Backoffice → Admin Users & Roles. Both use the secure Backoffice login at `/backoffice/login`. Finance Admin is redirected to the Finance workspace. Task Uploader is redirected to Tasks & Earnings and can access advertiser campaign requests and platform task operations, but not finance settings or payout pages.

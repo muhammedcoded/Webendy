@@ -5,6 +5,7 @@ import type { AppRole } from '@/lib/auth/roles';
 const roleHome = (role: string | null | undefined) => {
   if (role === 'advertiser') return '/advertiser';
   if (role === 'finance_admin') return '/backoffice/finance';
+  if (role === 'task_uploader') return '/backoffice/tasks';
   if (['super_admin', 'manager', 'support_admin'].includes(role || '')) return '/backoffice';
   return '/dashboard';
 };
@@ -61,7 +62,7 @@ export async function middleware(request: NextRequest) {
 
   if (loginPath) return NextResponse.redirect(new URL(roleHome(role), request.url));
   if (path.startsWith('/backoffice')) {
-    if (!['super_admin', 'finance_admin', 'manager', 'support_admin'].includes(role)) {
+    if (!['super_admin', 'finance_admin', 'manager', 'support_admin', 'task_uploader'].includes(role)) {
       return NextResponse.redirect(new URL(roleHome(role), request.url));
     }
     if (role === 'finance_admin' && !path.startsWith('/backoffice/finance') && !path.startsWith('/backoffice/notifications') && !path.startsWith('/backoffice/login')) {
@@ -69,6 +70,9 @@ export async function middleware(request: NextRequest) {
     }
     if (role === 'manager' && (path.startsWith('/backoffice/admins') || path.startsWith('/backoffice/settings') || path.startsWith('/backoffice/finance'))) {
       return NextResponse.redirect(new URL('/backoffice', request.url));
+    }
+    if (role === 'task_uploader' && !(path.startsWith('/backoffice/tasks') || path.startsWith('/backoffice/promotions') || path.startsWith('/backoffice/notifications') || path.startsWith('/backoffice/login'))) {
+      return NextResponse.redirect(new URL('/backoffice/tasks', request.url));
     }
     if (role === 'support_admin' && !(path.startsWith('/backoffice/users') || path.startsWith('/backoffice/support') || path.startsWith('/backoffice/notifications') || path.startsWith('/backoffice/audit-logs'))) {
       return NextResponse.redirect(new URL('/backoffice/support', request.url));
