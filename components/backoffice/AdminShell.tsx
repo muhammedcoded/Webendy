@@ -36,7 +36,7 @@ const nav=[
  {label:'Audit Logs',href:'/backoffice/audit-logs',icon:SlidersHorizontal},
 ];
 export default function AdminShell({children}:{children:ReactNode}){
- const pathname=usePathname(); const router=useRouter(); const [mobile,setMobile]=useState(false); const [dark,setDark]=useState(false); const [adminRole,setAdminRole]=useState(''); const [adminEmail,setAdminEmail]=useState('');
+ const pathname=usePathname(); const router=useRouter(); const [mobile,setMobile]=useState(false); const [dark,setDark]=useState(false); const [globalSearch,setGlobalSearch]=useState(''); const [adminRole,setAdminRole]=useState(''); const [adminEmail,setAdminEmail]=useState('');
  useEffect(()=>{let alive=true; (async()=>{try{const supabase=createClient();const{data:{user}}=await supabase.auth.getUser();if(!user)return;const{data:profile}=await supabase.from('profiles').select('primary_role,email').eq('id',user.id).maybeSingle();if(alive&&profile){setAdminRole(String(profile.primary_role).replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase()));setAdminEmail(profile.email||user.email||'');}}catch{}})();return()=>{alive=false}},[]);
  const financeOnly=adminRole.toLowerCase()==='finance admin';
  const financeLabels=['Finance Dashboard','Payout Requests','Affiliate Earnings','Task Earnings','Revenue','Finance Subscriptions','Finance Transactions','Refunds','Bank Accounts','Finance Reports','User Payout History','Finance Exports'];

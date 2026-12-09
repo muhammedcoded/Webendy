@@ -2,7 +2,7 @@
 import {useEffect,useState,type FormEvent} from 'react';
 import {Landmark,Plus,ShieldCheck,RefreshCw} from 'lucide-react';
 type BankAccount={id:string,bank_name:string,account_number_last4:string,account_name:string,verification_status:string,is_default:boolean};type Bank={name:string,code:string};
-export default function BankAccountsPage(){const[accounts,setAccounts]=useState<BankAccount[]>([]);const[bankName,setBankName]=useState('');const[bankCode,setBankCode]=useState('');const[accountNumber,setAccountNumber]=useState('');const[loading,setLoading]=useState(false);const[busy,setBusy]=useState(false);const[error,setError]=useState('');const[notice,setNotice]=useState('');
+export default function BankAccountsPage(){const[accounts,setAccounts]=useState<BankAccount[]>([]);const[banks,setBanks]=useState<Bank[]>([]);const[bankName,setBankName]=useState('');const[bankCode,setBankCode]=useState('');const[accountNumber,setAccountNumber]=useState('');const[loading,setLoading]=useState(false);const[busy,setBusy]=useState(false);const[error,setError]=useState('');const[notice,setNotice]=useState('');
  async function load(){setLoading(true);try{const r=await fetch('/api/bank-accounts');const d=await r.json();if(!r.ok)throw new Error(d.error||'Unable to load bank accounts');setAccounts(d.accounts||[]);}catch(e){setError(e instanceof Error?e.message:'Unable to load bank accounts.')}finally{setLoading(false)}}
  async function loadBanks(){try{const r=await fetch('/api/bank-accounts/banks');const d=await r.json();if(!r.ok)throw new Error(d.error||'Unable to load bank directory');setBanks(d.banks||[]);}catch(e){setError(e instanceof Error?e.message:'Unable to load bank directory.')}}
  useEffect(()=>{load();loadBanks()},[]);

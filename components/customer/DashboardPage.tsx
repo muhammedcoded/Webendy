@@ -3,7 +3,7 @@ import {useEffect,useMemo,useState,type ReactNode,type FormEvent} from "react";
 import Link from "next/link";
 import {useRouter} from "next/navigation";
 import {createClient} from "@/lib/supabase/client";
-import {ArrowRight,ArrowUpRight,Bookmark,BriefcaseBusiness,Building2,CalendarDays,Check,CheckCircle2,ChevronDown,Clock3,Copy,ExternalLink,Eye,Filter,Globe,Heart,Instagram,Lock,Mail,Megaphone,MessageCircle,Newspaper,Package,Plus,Search,Send,ShieldCheck,ShoppingBag,Star,TrendingUp,Wallet,Users,X,Youtube,PlayCircle,Smartphone,Facebook,CircleDollarSign,ClipboardList,Gift,Settings,FileText} from "lucide-react";
+import {ArrowRight,ArrowUpRight,Bookmark,BriefcaseBusiness,Building2,CalendarDays,Check,CheckCircle2,ChevronDown,Clock3,Copy,ExternalLink,Eye,Filter,Globe,Heart,Instagram,Lock,Mail,Megaphone,MessageCircle,Newspaper,Package,Plus,Search,Send,ShieldCheck,ShoppingBag,Star,TrendingUp,Wallet,Users,X,Youtube,PlayCircle,Smartphone,Facebook,CircleDollarSign,ClipboardList,Gift,Settings,FileText,Store,CreditCard,Bell} from "lucide-react";
 
 type Task={id:string,title:string,description:string,platform:string,category:string,reward:number,time:string,status:"Available"|"In Progress"|"Under Review"|"Completed"|"Failed",assignmentId?:string};
 const initialTasks:Task[]=[];
