@@ -26,7 +26,7 @@ export default function SignupPage() {
       const { data, error } = await supabase.auth.signUp({
         email: form.email.trim().toLowerCase(), password: form.password,
         options: {
-          emailRedirectTo: `${(process.env.NEXT_PUBLIC_APP_URL || window.location.origin).replace(/\/$/, '')}/auth/callback`,
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
           data: { full_name: form.fullName.trim(), username: form.username.trim().toLowerCase(), phone: form.phone.trim(), role, referral_username: form.referralUsername.trim().replace(/^@/, '').toLowerCase() || null },
         },
       });
@@ -46,6 +46,6 @@ export default function SignupPage() {
       <div className="signup-fields"><div><label>Full Name <em>*</em></label><input value={form.fullName} onChange={e=>update('fullName',e.target.value)} placeholder="Enter your full name" autoComplete="name" required/></div><div><label>Username <em>*</em></label><input value={form.username} onChange={e=>update('username',e.target.value)} placeholder="Choose a username" autoComplete="username" required/></div><div><label>Email Address <em>*</em></label><input type="email" value={form.email} onChange={e=>update('email',e.target.value)} placeholder="Enter your email address" autoComplete="email" required/></div><div><label>Mobile Number <em>*</em></label><input type="tel" value={form.phone} onChange={e=>update('phone',e.target.value)} placeholder="+234 Enter mobile number" autoComplete="tel" required/></div><div><label>Password <em>*</em></label><div className="password-wrap"><input type={show?'text':'password'} value={form.password} onChange={e=>update('password',e.target.value)} placeholder="Create a password" autoComplete="new-password" required/><button type="button" onClick={()=>setShow(!show)}>{show?<EyeOff/>:<Eye/>}</button></div></div><div><label>Confirm Password <em>*</em></label><input type="password" value={form.confirmPassword} onChange={e=>update('confirmPassword',e.target.value)} placeholder="Confirm your password" autoComplete="new-password" required/></div></div>
       <label className="remember terms"><input type="checkbox" required/> I agree to the <Link href="/terms">Terms of Service</Link> and <Link href="/privacy">Privacy Policy</Link></label>
       {error&&<p className="form-message" role="alert">{error}</p>}{success&&<p className="form-message" role="status">{success}</p>}
-      <button className="btn btn-primary login-submit" type="submit" disabled={busy}>{busy?'Creating account…':'Create Account'}</button><p className="signup-note">We’ll send you a confirmation email. Verify your address to activate your account.</p>
+      <button className="btn btn-primary login-submit" type="submit" disabled={busy}>{busy?'Creating account…':'Create Account'}</button><p className="signup-note">Your account will be secured by Supabase Authentication. Email verification is required.</p>
     </form></section></main>;
 }
