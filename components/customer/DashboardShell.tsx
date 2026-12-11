@@ -2,11 +2,11 @@
 import Link from "next/link";
 import {usePathname,useRouter} from "next/navigation";
 import {useEffect,useState,type ReactNode} from "react";
-import {Activity, Bell, Bookmark, BriefcaseBusiness, Building2, CheckSquare, ChevronDown, CircleDollarSign, ClipboardList, CreditCard, Gift, Home, LogOut, Menu, MessageSquare, Landmark, Newspaper, Package, Search, Settings, ShieldCheck, Store, Wallet, X, Megaphone, UserRound, LayoutDashboard} from "lucide-react";
+import {Activity, Bell, Bookmark, BriefcaseBusiness, Building2, CheckSquare, ChevronDown, CircleDollarSign, ClipboardList, CreditCard, Gift, Home, LogOut, Menu, MessageSquare, Landmark, Newspaper, Package, Search, Settings, ShieldCheck, Store, Wallet, X, Megaphone, UserRound, LayoutDashboard, Smartphone} from "lucide-react";
 import Logo from "@/components/Logo";
 import {createClient} from "@/lib/supabase/client";
 const items=[
- ["Home","/dashboard",Home],["Wallet","/dashboard/wallet",Wallet],["Bank Accounts","/dashboard/bank-accounts",Landmark],["Earn","/dashboard/earn",CircleDollarSign],["Tasks","/dashboard/tasks",ClipboardList],["Referrals","/dashboard/referrals",Gift],["My Business","/dashboard/business",Store],["Products","/dashboard/products",Package],["Market","/dashboard/market",Store],["News & Feeds","/dashboard/news",Newspaper],["Messages","/dashboard/messages",MessageSquare],["Saved","/dashboard/saved",Bookmark],["Subscription","/dashboard/subscription",CreditCard],["Settings","/dashboard/settings",Settings]
+ ["Home","/dashboard",Home],["Wallet","/dashboard/wallet",Wallet],["Bank Accounts","/dashboard/bank-accounts",Landmark],["Earn","/dashboard/earn",CircleDollarSign],["Tasks","/dashboard/tasks",ClipboardList],["Referrals","/dashboard/referrals",Gift],["Manage My Shop","/dashboard/business",Store],["Products","/dashboard/products",Package],["Market","/dashboard/market",Store],["Services","/dashboard/services",BriefcaseBusiness],["Cheap Airtime & Data","/dashboard/airtime-data",Smartphone],["News & Feeds","/dashboard/news",Newspaper],["Messages","/dashboard/messages",MessageSquare],["Saved","/dashboard/saved",Bookmark],["Subscription","/dashboard/subscription",CreditCard],["Settings","/dashboard/settings",Settings]
 ] as const;
 export default function DashboardShell({children}:{children:ReactNode}){
  const path=usePathname(),router=useRouter();const [mobile,setMobile]=useState(false);const [profile,setProfile]=useState({name:"",email:"",username:""});const [wallet,setWallet]=useState("₦0.00");const [plan,setPlan]=useState("No active plan");const [expiry,setExpiry]=useState("");

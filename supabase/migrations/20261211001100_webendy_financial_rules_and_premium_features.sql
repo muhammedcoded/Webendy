@@ -42,7 +42,7 @@ begin
   v_pool:=floor(v_campaign.budget_kobo*0.70)::bigint;
   v_revenue:=v_campaign.budget_kobo-v_pool;
   if v_task_cost>v_pool then
-    raise exception 'Task rewards exceed the 70% campaign reward pool. Reduce quantities or reward rates.';
+    raise exception 'Task rewards exceed the 70%% campaign reward pool. Reduce quantities or reward rates.';
   end if;
 
   select (value#>>'{}')::bigint into v_vat_bps
@@ -97,7 +97,7 @@ begin
 
   v_pool:=floor(v_campaign.budget_kobo*0.70)::bigint;
   v_revenue:=v_campaign.budget_kobo-v_pool;
-  if v_task_cost>v_pool then raise exception 'Task rewards exceed the 70% campaign reward pool.'; end if;
+  if v_task_cost>v_pool then raise exception 'Task rewards exceed the 70%% campaign reward pool.'; end if;
   select (value#>>'{}')::bigint into v_vat_bps from public.platform_settings where key='vat_bps';
   v_vat:=round(v_revenue*coalesce(v_vat_bps,750)/10000.0);
   v_amount:=v_campaign.budget_kobo+v_vat;
