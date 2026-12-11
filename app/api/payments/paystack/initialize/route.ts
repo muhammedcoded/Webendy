@@ -27,14 +27,14 @@ export async function POST(request: NextRequest) {
       relatedId = String(body?.campaignId || '');
       const { data: payable, error: payableError } = await supabase.rpc('get_campaign_payable_kobo', { p_campaign_id: relatedId });
       if (payableError) return NextResponse.json({ error: payableError.message }, { status: 400 });
-      const { data: campaign, error } = await admin.from('campaigns').select('id,advertiser_id,budget_kobo,platform_fee_kobo,vat_kobo,total_due_kobo,status').eq('id', relatedId).eq('advertiser_id', user.id).single();
+      const { data: campaign, error } = await admin.from('campaigns').select('id,advertiser_id,budget_kobo,task_reward_pool_kobo,platform_revenue_kobo,platform_fee_kobo,vat_kobo,total_due_kobo,status').eq('id', relatedId).eq('advertiser_id', user.id).single();
       if (error || !campaign || campaign.status !== 'draft') return NextResponse.json({ error: 'Campaign draft not found.' }, { status: 404 });
       amountKobo = Number(payable);
       const fee = Number(campaign.platform_fee_kobo);
       const vat = Number(campaign.vat_kobo);
       await admin.from('campaigns').update({ total_due_kobo: amountKobo, status: 'pending_payment' }).eq('id', campaign.id);
       const orderNumber = `WBO-${Date.now()}-${randomUUID().slice(0, 6).toUpperCase()}`;
-      const { error: orderError } = await admin.from('campaign_orders').insert({ campaign_id: campaign.id, advertiser_id: user.id, order_number: orderNumber, subtotal_kobo: Number(campaign.total_due_kobo)-fee-vat, platform_fee_kobo: fee, vat_kobo: vat, total_kobo: amountKobo, payment_status: 'initialized' });
+      const { error: orderError } = await admin.from('campaign_orders').insert({ campaign_id: campaign.id, advertiser_id: user.id, order_number: orderNumber, subtotal_kobo: Number(campaign.budget_kobo), platform_fee_kobo: Number(campaign.platform_revenue_kobo ?? fee), vat_kobo: vat, total_kobo: amountKobo, task_reward_pool_kobo: Number(campaign.task_reward_pool_kobo ?? 0), platform_revenue_kobo: Number(campaign.platform_revenue_kobo ?? fee), payment_status: 'initialized' });
       if (orderError) { await admin.from('campaigns').update({ status: 'draft' }).eq('id', relatedId); throw orderError; }
     } else if (purpose === 'subscription') {
       if (!['tasker','customer'].includes(profile?.primary_role||'')) return NextResponse.json({ error: 'Tasker account required.' }, { status: 403 });

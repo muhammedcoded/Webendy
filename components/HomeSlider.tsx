@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { ArrowLeft, ArrowRight, Check, CirclePlay, Megaphone, MousePointerClick, ChartNoAxesColumnIncreasing, Wallet, Users, Eye, ShoppingBag } from 'lucide-react';
 
 const slides = [
-  { key: 'taskers', label: 'For Taskers', title: 'Do Tasks. Earn Money.', copy: 'Complete simple tasks from advertisers, earn rewards and grow your online business.', cta: 'Join as a Tasker', href: '/signup?role=tasker' },
+  { key: 'taskers', label: 'For Taskers', title: 'GET PAID TO COMPLETE DIGITAL TASKS AND DISCOVER NEW OPPORTUNITIES.', copy: 'Earn rewards by testing AI tools, watching sponsored videos, installing apps, visiting websites, reviewing content, listening to music and completing advertiser-funded activities.', cta: 'Join Webendy', href: '/signup?role=tasker' },
   { key: 'advertisers', label: 'For Advertisers', title: 'Advertise Smarter. Get Real Results.', copy: 'Reach active taskers, promote your brand and grow your business with measurable campaigns.', cta: 'Start Advertising', href: '/signup?role=advertiser' }
 ];
 
 export default function HomeSlider() {
-  const [active, setActive] = useState(1);
+  const [active, setActive] = useState(0);
   const slide = slides[active];
   const next = () => setActive(v => (v + 1) % slides.length);
   const prev = () => setActive(v => (v + slides.length - 1) % slides.length);
@@ -17,8 +17,8 @@ export default function HomeSlider() {
   return <section className="hero-wrap" aria-label="Webendy introduction">
     <div className="hero-copy">
       <span className="eyebrow"><Megaphone size={15}/> Welcome to Webendy</span>
-      <h1>{active === 1 ? <>Advertise Smarter.<br/><span>Get Real Results.</span></> : <>Do Tasks. Earn Money.<br/><span>Grow Your Online Business.</span></>}</h1>
-      <p>{active === 1 ? 'Reach thousands of active taskers, promote your brand, get more visibility and grow your business fast.' : 'Webendy connects advertisers with taskers. Complete simple tasks, earn real money and get a free online shop space to sell your products.'}</p>
+      <h1>{active === 1 ? <>Advertise Smarter.<br/><span>Get Real Results.</span></> : <>GET PAID TO COMPLETE<br/><span>DIGITAL TASKS AND DISCOVER NEW OPPORTUNITIES.</span></>}</h1>
+      <p>{active === 1 ? 'Reach eligible taskers, promote your brand and track campaign activity.' : 'Earn rewards from available advertiser-funded activities, and build your own online store. Rewards are paid for eligible work that is successfully approved.'}</p>
       <div className="hero-actions"><Link className="btn btn-primary" href={slide.href}>{slide.cta}<ArrowRight size={18}/></Link><Link className="btn btn-outline" href={active === 1 ? '/signup?role=tasker' : '/signup?role=advertiser'}>{active === 1 ? "I'm a Tasker" : "I'm a Tasker"}<ArrowRight size={17}/></Link></div>
       <div className="social-proof"><div className="avatar-stack"><i>AO</i><i>MK</i><i>SA</i><i>JD</i><b>2K+</b></div><p>Join <strong>thousands</strong> of {active === 1 ? 'advertisers growing their brand' : 'taskers earning and growing'} daily.</p></div>
     </div>
@@ -26,7 +26,7 @@ export default function HomeSlider() {
       <button className="slider-arrow arrow-left" onClick={prev} aria-label="Previous slide"><ArrowLeft/></button>
       <div className="art-content">
         <div className="art-text"><span className="art-kicker">{slide.label}</span><p>{active === 1 ? 'Post tasks, run campaigns, reach thousands of taskers and get real results for your brand.' : 'Complete tasks, earn money and grow your online business.'}</p><Link href={slide.href} className="art-link">Learn More <ArrowRight size={16}/></Link></div>
-        {active === 1 ? <div className="network-visual"><div className="network-orbit orbit-one"/><div className="network-orbit orbit-two"/><span className="person p-one">AM</span><span className="person p-two">KO</span><span className="person p-three">TA</span><span className="float-icon fi-one"><Megaphone/></span><span className="float-icon fi-two"><MousePointerClick/></span><span className="float-icon fi-three"><ChartNoAxesColumnIncreasing/></span><div className="campaign-mini"><b>Promote My Brand</b><small>Budget</small><strong>₦50,000</strong><small>Reach</small><strong className="blue">12,450 Taskers</strong><span>Post Task <ArrowRight size={13}/></span></div></div> : <div className="tasker-visual"><div className="person-illustration"><div className="person-head"/><div className="person-body"/><div className="laptop">W</div></div><div className="earning-card"><small>Total Earnings</small><b>₦24,500 <em>+12.5%</em></b><div><Check/> Watch product video <strong>₦500</strong></div><div><Check/> Visit sponsor website <strong>₦300</strong></div><div><Check/> Sign up on platform <strong>₦700</strong></div></div></div>}
+        {active === 1 ? <div className="network-visual"><div className="network-orbit orbit-one"/><div className="network-orbit orbit-two"/><span className="person p-one">AM</span><span className="person p-two">KO</span><span className="person p-three">TA</span><span className="float-icon fi-one"><Megaphone/></span><span className="float-icon fi-two"><MousePointerClick/></span><span className="float-icon fi-three"><ChartNoAxesColumnIncreasing/></span><div className="campaign-mini"><b>Promote My Brand</b><small>Budget</small><strong>₦50,000</strong><small>Reach</small><strong className="blue">12,450 Taskers</strong><span>Post Task <ArrowRight size={13}/></span></div></div> : <div className="tasker-visual"><div className="person-illustration"><div className="person-head"/><div className="person-body"/><div className="laptop">W</div></div><div className="earning-card"><small>Task opportunities</small><b>Rewards vary by campaign</b><div><Check/> Sponsored video tasks <strong>View reward</strong></div><div><Check/> Website and app testing <strong>View reward</strong></div><div><Check/> AI and content reviews <strong>View reward</strong></div></div></div>}
       </div>
       <button className="slider-arrow arrow-right" onClick={next} aria-label="Next slide"><ArrowRight/></button>
       <div className="slider-dots">{slides.map((s,i)=><button key={s.key} className={active===i?'active':''} onClick={()=>setActive(i)} aria-label={`Show ${s.label} slide`}/>)}</div>

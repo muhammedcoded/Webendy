@@ -5,6 +5,7 @@ import type { AppRole } from '@/lib/auth/roles';
 const roleHome = (role: string | null | undefined) => {
   if (role === 'advertiser') return '/advertiser';
   if (role === 'finance_admin') return '/backoffice/finance';
+  if (role === 'task_uploader') return '/backoffice/tasks';
   if (['super_admin', 'manager', 'support_admin'].includes(role || '')) return '/backoffice';
   return '/dashboard';
 };
@@ -59,19 +60,43 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL('/login?reason=account-disabled', request.url));
   }
 
+  // Once a user has enrolled a verified TOTP factor, require AAL2 for every
+  // dashboard and Backoffice route, not just for the enrollment screen.
+  if (path.startsWith('/dashboard') || path.startsWith('/backoffice')) {
+    const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (assurance?.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
+      if (path.startsWith('/dashboard') && path !== '/dashboard/verify-2fa') {
+        const target = new URL('/dashboard/verify-2fa', request.url);
+        target.searchParams.set('next', path + request.nextUrl.search);
+        return NextResponse.redirect(target);
+      }
+      if (path.startsWith('/backoffice') && path !== '/backoffice/verify-2fa') {
+        const target = new URL('/backoffice/verify-2fa', request.url);
+        target.searchParams.set('next', path + request.nextUrl.search);
+        return NextResponse.redirect(target);
+      }
+    }
+  }
+
   if (loginPath) return NextResponse.redirect(new URL(roleHome(role), request.url));
   if (path.startsWith('/backoffice')) {
-    if (!['super_admin', 'finance_admin', 'manager', 'support_admin'].includes(role)) {
+    if (!['super_admin', 'finance_admin', 'manager', 'support_admin', 'task_uploader'].includes(role)) {
       return NextResponse.redirect(new URL(roleHome(role), request.url));
     }
-    if (role === 'finance_admin' && !path.startsWith('/backoffice/finance') && !path.startsWith('/backoffice/notifications') && !path.startsWith('/backoffice/login')) {
+    if (role === 'finance_admin' && !path.startsWith('/backoffice/finance') && !path.startsWith('/backoffice/notifications') && !path.startsWith('/backoffice/login') && path !== '/backoffice/verify-2fa') {
       return NextResponse.redirect(new URL('/backoffice/finance', request.url));
     }
     if (role === 'manager' && (path.startsWith('/backoffice/admins') || path.startsWith('/backoffice/settings') || path.startsWith('/backoffice/finance'))) {
       return NextResponse.redirect(new URL('/backoffice', request.url));
     }
-    if (role === 'support_admin' && !(path.startsWith('/backoffice/users') || path.startsWith('/backoffice/support') || path.startsWith('/backoffice/notifications') || path.startsWith('/backoffice/audit-logs'))) {
+    if (role === 'support_admin' && !(path.startsWith('/backoffice/users') || path.startsWith('/backoffice/support') || path.startsWith('/backoffice/notifications') || path.startsWith('/backoffice/audit-logs') || path === '/backoffice/verify-2fa')) {
       return NextResponse.redirect(new URL('/backoffice/support', request.url));
+    }
+    if (role === 'task_uploader' && !(path === '/backoffice' || path.startsWith('/backoffice/tasks') || path.startsWith('/backoffice/news') || path.startsWith('/backoffice/support') || path.startsWith('/backoffice/notifications') || path === '/backoffice/verify-2fa')) {
+      return NextResponse.redirect(new URL('/backoffice/tasks', request.url));
+    }
+    if (role === 'task_uploader' && path === '/backoffice') {
+      return NextResponse.redirect(new URL('/backoffice/tasks', request.url));
     }
   }
   if (path.startsWith('/advertiser') && role !== 'advertiser' && role !== 'super_admin') {
