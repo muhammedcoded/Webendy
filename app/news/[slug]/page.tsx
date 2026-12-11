@@ -1,0 +1,6 @@
+import {notFound} from 'next/navigation';
+import Link from 'next/link';
+import {createClient} from '@/lib/supabase/server';
+import {sanitizeNewsHtml} from '@/lib/sanitize-news-html';
+export const dynamic='force-dynamic';
+export default async function NewsArticlePage({params}:{params:Promise<{slug:string}>}){const{slug}=await params;const s=await createClient();const{data:post}=await s.from('news_posts').select('title,slug,excerpt,body,category,cover_image_url,published_at,tags').eq('slug',slug).eq('status','published').maybeSingle();if(!post)notFound();return <main className="public-news-article"><Link href="/news" className="public-news-back">← All news</Link><article><small>{post.category||'General'} · {post.published_at?new Date(post.published_at).toLocaleDateString('en-NG'):''}</small><h1>{post.title}</h1>{post.excerpt&&<p className="public-news-excerpt">{post.excerpt}</p>}{post.cover_image_url&&<img className="public-news-hero" src={post.cover_image_url} alt={post.title}/>}<div className="public-news-body" dangerouslySetInnerHTML={{__html:sanitizeNewsHtml(post.body)}}/>{post.tags?.length>0&&<footer>{post.tags.map((tag:string)=><span key={tag}>#{tag}</span>)}</footer>}</article></main>}
