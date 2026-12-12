@@ -16,6 +16,8 @@ export async function POST(request: NextRequest) {
 
     const { data: profile } = await supabase.from('profiles').select('primary_role').eq('id', user.id).single();
     const body = await request.json();
+    const requestedReturnTo = String(body?.returnTo || '/dashboard');
+    const returnTo = requestedReturnTo.startsWith('/') && !requestedReturnTo.startsWith('//') ? requestedReturnTo : '/dashboard';
     const purpose = String(body?.purpose || '');
     const admin = createAdminClient();
     let amountKobo = 0;
@@ -46,9 +48,10 @@ export async function POST(request: NextRequest) {
       if (subError) throw subError;
       relatedId = subscription.id;
     } else if (purpose === 'wallet_funding') {
-      walletType = body?.walletType === 'advertiser' ? 'advertiser' : 'task';
+      walletType = ['advertiser','cash'].includes(String(body?.walletType)) ? String(body.walletType) : 'task';
       if (walletType === 'advertiser' && profile?.primary_role !== 'advertiser') return NextResponse.json({ error: 'Advertiser account required to fund the advertiser wallet.' }, { status: 403 });
       if (walletType === 'task' && !['tasker','customer'].includes(profile?.primary_role||'')) return NextResponse.json({ error: 'Tasker account required to fund the task wallet.' }, { status: 403 });
+      if (walletType === 'cash' && !['tasker','customer'].includes(profile?.primary_role||'')) return NextResponse.json({ error: 'Tasker account required to fund the Airtime & Data wallet.' }, { status: 403 });
       const naira = Number(body?.amountNaira);
       if (!Number.isFinite(naira) || naira < 1000 || naira > 5000000) return NextResponse.json({ error: 'Enter a funding amount between ₦1,000 and ₦5,000,000.' }, { status: 400 });
       amountKobo = Math.round(naira * 100);
@@ -65,7 +68,7 @@ export async function POST(request: NextRequest) {
     try {
       paystackResponse = await fetch('https://api.paystack.co/transaction/initialize', {
         method: 'POST', headers: { Authorization: `Bearer ${secret}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: user.email, amount: amountKobo, currency: 'NGN', reference, callback_url: `${appUrl}/payment/callback`, metadata: { user_id: user.id, purpose, related_id: relatedId, wallet_type: walletType } }),
+        body: JSON.stringify({ email: user.email, amount: amountKobo, currency: 'NGN', reference, callback_url: `${appUrl}/payment/callback?returnTo=${encodeURIComponent(returnTo)}`, metadata: { user_id: user.id, purpose, related_id: relatedId, wallet_type: walletType } }),
         cache: 'no-store',
       });
       result = await paystackResponse.json();
