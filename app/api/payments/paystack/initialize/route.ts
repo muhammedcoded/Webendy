@@ -48,9 +48,9 @@ export async function POST(request: NextRequest) {
       if (subError) throw subError;
       relatedId = subscription.id;
     } else if (purpose === 'wallet_funding') {
-      walletType = ['advertiser','cash'].includes(String(body?.walletType)) ? String(body.walletType) : 'task';
+      walletType = ['advertiser','cash'].includes(String(body?.walletType)) ? String(body.walletType) : 'cash';
+      if (walletType === 'task') return NextResponse.json({ error: 'Task earnings cannot be funded. Use your task wallet only for approved task rewards.' }, { status: 403 });
       if (walletType === 'advertiser' && profile?.primary_role !== 'advertiser') return NextResponse.json({ error: 'Advertiser account required to fund the advertiser wallet.' }, { status: 403 });
-      if (walletType === 'task' && !['tasker','customer'].includes(profile?.primary_role||'')) return NextResponse.json({ error: 'Tasker account required to fund the task wallet.' }, { status: 403 });
       if (walletType === 'cash' && !['tasker','customer'].includes(profile?.primary_role||'')) return NextResponse.json({ error: 'Tasker account required to fund the Airtime & Data wallet.' }, { status: 403 });
       const naira = Number(body?.amountNaira);
       if (!Number.isFinite(naira) || naira < 1000 || naira > 5000000) return NextResponse.json({ error: 'Enter a funding amount between ₦1,000 and ₦5,000,000.' }, { status: 400 });

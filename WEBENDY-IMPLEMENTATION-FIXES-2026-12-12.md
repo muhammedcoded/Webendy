@@ -60,3 +60,26 @@ Do not rerun previously successful migrations. Check `supabase_migrations.schema
 - Next.js production build: not completed. `next` was unavailable after the timed-out dependency installation.
 - Supabase migrations: not executed against the user's live project.
 - ClubKonnect transactions: not tested with the user's Railway secrets or live provider account.
+
+## Additional corrections: Tasker wallet, shop workspace, completion and homepage
+
+- Removed Task Wallet funding from the Tasker dashboard. The Paystack wallet-funding API now rejects `walletType: task`; only the separate Airtime & Data cash wallet can be funded. Subscription payments remain subscription transactions.
+- Restricted the Tasker Wallet page ledger query to `wallet_type = task`. The page now focuses on approved task rewards, task-only transactions and task withdrawal rules. The global Tasker wallet chip continues to show the task wallet only.
+- Split the Earn and Tasks navigation roles. Earn is the opportunity discovery centre. Tasks is the member's in-progress, completed and failed task history, with no available-task tab.
+- Added a real Manage My Shop workspace with shop details, product/service management links and recently added products. The business profile editor is now opened explicitly from this workspace and no longer appears as the default My Business page.
+- Improved automatic platform-task completion feedback: the success view displays the credited amount, plays a short two-tone confirmation sound, refreshes task and wallet data, switches the task history to Completed, and closes automatically after five seconds. Manual-review tasks remain in review and do not display a credited reward.
+- Withdrawal success now displays a dedicated `Withdrawal initiated` view and tells the member the bank account will be credited within 24 hours after processing.
+- Added distinct database errors for a missing transaction PIN and an incorrect PIN. Missing PINs direct the member to Settings.
+- Removed the two requested Airtime & Data helper sentences. Data bundle catalogue loading continues to retrieve the provider catalogue and render every returned bundle for the selected network.
+- Added a visible close control to the News Article editor and replaced the browser-native delete confirmation with an in-app confirmation dialog.
+- Updated the public homepage advertiser section with direct messaging for artists, YouTubers, website owners, businesses, app/AI tool owners and agencies. It now distinguishes campaign activity from guaranteed sales, leads, subscribers or conversions.
+
+### Additional Supabase migration
+
+Apply `supabase/migrations/20261212000400_transaction_pin_error_messages.sql` after migrations `20261212000100` through `20261212000300`. It updates the five-argument withdrawal RPC to distinguish a missing PIN from an incorrect PIN while retaining the existing withdrawal thresholds and payout implementation.
+
+### Validation for this additional update
+
+- TypeScript/TSX syntax transpilation: 98 source files checked, zero syntax diagnostics.
+- Full semantic typecheck and Next.js production build were not completed because `npm ci` did not finish within the available time and the local dependency tree is incomplete.
+- Supabase migration execution, live Paystack funding, live ClubKonnect catalogue/purchases, and a real task reward transaction were not tested against the user's live services. These require the deployed environment and live project access.
