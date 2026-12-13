@@ -1,0 +1,31 @@
+WEBENDY PUBLIC GUEST DASHBOARD UPDATE
+
+Included changes:
+- Replaced the marketing-style homepage with a dashboard-inspired public discovery homepage.
+- Added left navigation showing member areas and lock indicators for member-only actions.
+- Added public task previews from a restricted Supabase RPC. Clicking a task opens a login/subscription prompt; guests cannot claim tasks.
+- Added public product, business and service previews with detail modals and seller/provider contact options.
+- Added a public Marketplace page with searchable products and storefront previews.
+- Kept the existing authenticated Tasker, Advertiser, Backoffice and Finance routes unchanged.
+- Authenticated users visiting the homepage are redirected to their role dashboard using the existing roleHome routing helper.
+- Added responsive mobile navigation and layouts.
+
+SUPABASE MIGRATION REQUIRED
+Apply:
+supabase/migrations/20261213000100_public_guest_dashboard_feeds.sql
+
+The migration grants anonymous read access only to published business/product/service records and exposes task previews through a limited RPC. It does not grant anonymous access to task assignments or the platform_tasks table.
+
+DEPLOY
+1. Apply the SQL migration in Supabase.
+2. Deploy this source package to Railway.
+3. Verify the public homepage while logged out.
+4. Verify that published tasks/products/stores/services appear.
+5. Click a task while logged out and confirm the login/subscription modal appears.
+6. Sign in as Tasker and confirm the existing Tasker dashboard opens.
+7. Sign in as Advertiser and confirm the existing Advertiser dashboard opens.
+
+VALIDATION
+- TypeScript transpile syntax checks passed for the four changed TSX entry files.
+- Full Next.js build was not run because project dependencies were not installed in this workspace. Offline npm install could not complete because xlsx was not cached.
+- Supabase migration was authored but not executed against the live project.
