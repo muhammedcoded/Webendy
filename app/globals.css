@@ -1178,3 +1178,43 @@
 @media(max-width:900px){.marketplace-layout,.public-services-layout{grid-template-columns:205px minmax(0,1fr);gap:13px}.marketplace-public-grid,.public-service-results .service-list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.market-public-photo{height:175px}}
 @media(max-width:650px){.marketplace-layout,.public-services-layout{grid-template-columns:1fr}.marketplace-side-categories,.public-service-categories{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.marketplace-side-categories h3,.public-service-categories h3{grid-column:1/-1}.marketplace-side-categories button,.public-service-categories button{font-size:10px;padding:9px 7px}.marketplace-public-grid,.public-service-results .service-list-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.market-public-photo{height:145px}.marketplace-page-footer{align-items:flex-start;flex-direction:column}.marketplace-page-footer>div{flex-wrap:wrap}.marketplace-sortbar{align-items:flex-start;flex-direction:column}.marketplace-hero-public{padding:40px 16px}.marketplace-hero-public h1{font-size:31px}.marketplace-public-body{padding:22px 12px 45px}.services-public-nav{gap:12px}.services-public-nav>b{font-size:15px}.public-services-page{padding:14px 12px 45px}.public-services-hero{padding:28px 20px}.public-services-hero h1{font-size:32px}.services-hero-points{gap:9px;flex-direction:column}.public-services-controls{margin:14px 0}.public-service-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.public-service-categories button{min-width:0}.market-product-gallery .market-public-detail-image{height:220px}.market-public-overlay>section{padding:18px;width:min(100%,480px);max-height:92vh}.service-market-heading{display:flex;align-items:flex-start;gap:12px}.service-back-icon{flex:0 0 38px}}
 .market-header-brand{display:flex;align-items:center;gap:22px}.market-dashboard-back{display:inline-flex;align-items:center;gap:6px;color:#5b21e8;font-size:11px;font-weight:800}.marketplace-public-heading>a{white-space:nowrap}@media(max-width:600px){.market-header-brand{gap:10px}.market-back-home{font-size:20px}.market-dashboard-back span{display:none}.public-marketplace-page>header>div{gap:10px}.public-marketplace-page>header>div>a{font-size:11px}}
+
+/* Marketplace and services responsive category drawers */
+.marketplace-hero-public{position:relative;isolation:isolate;overflow:hidden;padding-top:48px;padding-bottom:42px}
+.marketplace-hero-public>*:not(.marketplace-hero-art){position:relative;z-index:1}
+.marketplace-hero-art{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.marketplace-hero-art span{position:absolute;color:#fff;opacity:.13;filter:grayscale(1);font-size:clamp(48px,7vw,96px);text-shadow:0 8px 24px #16083d55}
+.marketplace-hero-art span:nth-child(1){left:8%;top:18%;transform:rotate(-15deg)}
+.marketplace-hero-art span:nth-child(2){right:12%;top:9%;transform:rotate(12deg)}
+.marketplace-hero-art span:nth-child(3){left:21%;bottom:3%;font-size:clamp(35px,5vw,68px)}
+.marketplace-hero-art span:nth-child(4){right:25%;bottom:0;transform:rotate(-12deg)}
+.marketplace-hero-public h1{font-size:clamp(29px,4vw,43px);max-width:690px}
+.market-mobile-category-trigger,.service-mobile-category-trigger{display:none}
+.market-mobile-drawer-backdrop,.service-mobile-drawer-backdrop{position:fixed;inset:0;z-index:120;background:#17102c88;display:flex;justify-content:flex-start}
+.market-mobile-drawer,.service-mobile-drawer{width:min(88vw,360px);height:100%;overflow:auto;background:#fff;padding:18px;box-shadow:18px 0 45px #160d3026}
+.market-mobile-drawer header,.service-mobile-drawer header{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid #eee9f4;margin-bottom:12px;color:#29213f}
+.market-mobile-drawer header button,.service-mobile-drawer header button{width:34px;height:34px;border:0;border-radius:9px;background:#f2edff;color:#5b21e8;display:grid;place-items:center}
+.market-mobile-drawer>label,.service-mobile-drawer>label{display:flex;align-items:center;gap:8px;padding:0 10px;height:42px;border:1px solid #e8e2ef;border-radius:9px;margin-bottom:10px;color:#837b91}
+.market-mobile-drawer>label input,.service-mobile-drawer>label input{min-width:0;width:100%;border:0;outline:0;font:inherit}
+.market-mobile-drawer>button,.service-mobile-drawer>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:9px;padding:11px 10px;border:0;border-radius:8px;background:transparent;color:#504960;text-align:left;font-size:12px;font-weight:700}
+.market-mobile-drawer>button.active,.service-mobile-drawer>button.active{background:#f0eaff;color:#5b21e8}
+.public-services-hero{padding:28px 36px 25px!important;min-height:0}
+.public-services-hero h1{font-size:clamp(27px,3.2vw,38px)!important;margin:8px 0!important;max-width:600px}
+.public-services-hero p{font-size:12px!important;line-height:1.55!important;margin-bottom:14px!important;max-width:640px}
+.public-services-hero .btn{padding:10px 14px;font-size:11px}
+.public-services-hero .services-hero-points{margin-top:12px;font-size:10px}
+@media(max-width:650px){
+ .marketplace-layout,.public-services-layout{display:block}
+ .marketplace-side-categories,.public-service-categories{display:none!important}
+ .market-mobile-category-trigger,.service-mobile-category-trigger{width:100%;display:flex;align-items:center;gap:9px;margin:0 0 12px;padding:12px;border:1px solid #e8e2ef;border-radius:10px;background:#fff;color:#5b21e8;font-size:12px;font-weight:800;text-align:left}
+ .market-mobile-category-trigger span,.service-mobile-category-trigger span{margin-left:auto;max-width:52%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#777087;font-size:10px;font-weight:650}
+ .marketplace-hero-public{padding:34px 15px 30px!important}
+ .marketplace-hero-public h1{font-size:29px!important}
+ .marketplace-hero-art span{opacity:.11}
+ .public-services-hero{padding:22px 18px!important;border-radius:15px}
+ .public-services-hero h1{font-size:27px!important}
+ .public-services-hero p{font-size:11px!important}
+ .public-services-layout{margin-top:12px}
+ .public-service-results .service-list-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:390px){.public-service-results .service-list-grid{grid-template-columns:1fr}.marketplace-public-grid{grid-template-columns:1fr}}

@@ -8,7 +8,7 @@ import {createClient} from "@/lib/supabase/client";
 const items=[
  ["Home","/dashboard",Home],
 
- ["Business","/dashboard/market",Building2],
+ ["Marketplace","/dashboard/market",Building2],
  ["Services","/dashboard/services",BriefcaseBusiness],
  ["Manage My Business","/dashboard/business",Store],
  ["Task & Earn","/dashboard/tasks",ClipboardList],
@@ -33,12 +33,12 @@ export default function DashboardShell({children}:{children:ReactNode}){
    <div className="customer-brand"><Link href="/dashboard"><Logo/></Link><button className="customer-close" onClick={()=>setMobile(false)}><X/></button></div>
    <nav>{items.map(([label,href,Icon])=><Link key={href} href={href} onClick={()=>setMobile(false)} className={active(href)?"active":""}><Icon size={18}/><span>{label}</span>{}</Link>)}</nav>
    <div className="customer-sub-card"><div><b>Subscription</b><span>{plan==="No active plan"?"Inactive":"Active"}</span></div><small>{expiry?"Expires on":"Current plan"}</small><strong>{expiry||"Choose a plan"}</strong><p>{plan}</p><Link href="/dashboard/subscription">Manage Subscription</Link></div>
-   <div className="customer-sidebar-promo"><b>Discover Businesses</b><p>Explore products and shops published by businesses on Webendy.</p><span>↗</span><Link href="/dashboard/market">Explore Businesses</Link></div>
+   <div className="customer-sidebar-promo"><b>Explore Marketplace</b><p>Discover products and shops from Webendy sellers.</p><span>↗</span><Link href="/dashboard/market">Open Marketplace</Link></div>
   </aside>
   <div className="customer-main">
    <header className="customer-topbar"><button className="customer-menu" onClick={()=>setMobile(!mobile)}><Menu/></button><div className="customer-search"><Search size={17}/><input placeholder="Search Webendy news and articles..." onKeyDown={e=>{if(e.key==="Enter")router.push("/dashboard/news");}}/><kbd>Enter</kbd></div><div className="customer-top-actions"><Link href="/dashboard/wallet" className="wallet-chip"><Wallet size={17}/><span>Wallet<strong>{wallet}</strong></span></Link><Link href="/dashboard/notifications" className="customer-icon-btn" aria-label="Notifications"><Bell/></Link><Link href="/dashboard/messages" className="customer-icon-btn"><MessageSquare/></Link><Link href="/dashboard/settings" className="customer-user"><span className="customer-avatar">{profile.name.split(" ").map(v=>v[0]).join("").slice(0,2).toUpperCase()||"U"}</span><span><b>{profile.name}</b><small>Tasker</small></span><ChevronDown size={14}/></Link><button className="customer-logout" title="Log out" onClick={logout}><LogOut size={17}/></button></div></header>
    <main className="customer-content">{children}</main>
-   <nav className="customer-bottom-nav">{[["Home","/dashboard",Home],["Task & Earn","/dashboard/tasks",ClipboardList],["Business","/dashboard/market",Building2],["Services","/dashboard/services",BriefcaseBusiness],["My Business","/dashboard/business",Store]].map(([n,h,I]:any)=><Link key={h} href={h} className={active(h)?"active":""}><I size={21}/><span>{n}</span></Link>)}</nav>
+   <nav className="customer-bottom-nav">{[["Home","/dashboard",Home],["Task & Earn","/dashboard/tasks",ClipboardList],["Marketplace","/dashboard/market",Building2],["Services","/dashboard/services",BriefcaseBusiness],["My Business","/dashboard/business",Store]].map(([n,h,I]:any)=><Link key={h} href={h} className={active(h)?"active":""}><I size={21}/><span>{n}</span></Link>)}</nav>
   </div>
   {mobile&&<button className="customer-backdrop" onClick={()=>setMobile(false)} aria-label="Close menu"/>}
  </div>
