@@ -1253,3 +1253,27 @@
 .market-product-first-card .market-product-actions{order:5}
 .market-product-first-card .market-product-whatsapp{order:6}
 @media(max-width:480px){.market-product-first-card .marketplace-product-body h3{font-size:12px}.market-product-first-card .marketplace-seller b{font-size:9px}}
+
+/* Webendy marketplace product cards: keep all product information below the photo. */
+.marketplace-public-grid>article{display:flex;flex-direction:column;min-width:0;overflow:hidden;background:#fff}
+.marketplace-public-grid .market-public-photo{position:relative;display:grid;flex:0 0 auto;width:100%;height:210px;overflow:hidden;padding:0;border:0;border-radius:0;background:#f4f1f8;isolation:isolate}
+.marketplace-public-grid .market-public-photo img{position:static!important;display:block;width:100%;height:100%;max-width:100%;object-fit:contain;object-position:center;background:#fff}
+.marketplace-public-grid .market-public-card-copy{position:static!important;inset:auto!important;display:flex;flex:1 1 auto;flex-direction:column;gap:8px;padding:14px;background:#fff;color:#211b45}
+.marketplace-public-grid .market-public-card-copy>b{display:block;order:0;min-height:0;margin:0;color:#211b45;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.marketplace-public-grid .market-public-card-copy>strong{display:block;order:1;color:#168447;font-size:15px}
+.marketplace-public-grid .market-public-card-copy>.market-sold-by{display:block;order:2;margin:0;color:#777187;font-size:10px}
+.marketplace-public-grid .market-public-card-copy>.market-sold-by button{padding:0;border:0;background:none;color:#5b21e8;font-size:inherit;font-weight:800}
+.marketplace-public-grid .market-public-card-copy>button{position:static;order:3;width:100%;margin-top:auto}
+.market-product-first-card{display:flex;flex-direction:column;min-width:0}
+.market-product-first-card>.market-product-image-button{position:relative;display:block;flex:0 0 auto;width:100%;height:220px;overflow:hidden;padding:0;border:0;background:#fff}
+.market-product-first-card>.market-product-image-button .marketplace-product-image{position:static;width:100%;height:100%;margin:0;background:#fff}
+.market-product-first-card>.market-product-image-button .marketplace-product-image img{position:static!important;display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#fff}
+.market-product-first-card>.marketplace-product-body{position:static!important;inset:auto!important;display:flex;flex:1 1 auto;flex-direction:column;gap:8px;padding:13px;background:#fff}
+.market-product-first-card>.marketplace-product-body h3{position:static;order:0;display:block;margin:0;color:#211b45;font-size:14px;line-height:1.4}
+.market-product-first-card>.marketplace-product-body .marketplace-seller{position:static;order:1;display:flex;margin:0;padding:0 0 8px;border-bottom:1px solid #f0edf5}
+.market-product-first-card>.marketplace-product-body>p{order:2;max-height:42px;min-height:0;margin:0;overflow:hidden}
+.market-product-first-card>.marketplace-product-body .market-product-price-row{order:3}
+.market-product-first-card>.marketplace-product-body .market-product-actions{order:4}
+.market-product-first-card>.marketplace-product-body .market-product-whatsapp{order:5}
+@media(max-width:760px){.marketplace-public-grid .market-public-photo{height:160px}.market-product-first-card>.market-product-image-button{height:160px}}
+@media(max-width:480px){.marketplace-public-grid .market-public-photo{height:140px}.marketplace-public-grid .market-public-card-copy{padding:10px}.marketplace-public-grid .market-public-card-copy>b{font-size:12px}.market-product-first-card>.market-product-image-button{height:140px}.market-product-first-card>.marketplace-product-body{padding:10px}.market-product-first-card>.marketplace-product-body h3{font-size:12px}}
