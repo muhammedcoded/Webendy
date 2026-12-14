@@ -65,8 +65,6 @@ const content: Record<string, PublicPage> = {
       ['Starter Tasker membership', '₦5,000 per month. Provides access to eligible all-member tasks and applicable member features, including digital shop and service capabilities.'],
       ['Premium Tasker membership', '₦15,000 per month. Includes Starter features and access to tasks specifically marked as Premium eligible, together with applicable expanded member features.'],
       ['Advertiser campaign budgets', 'Advertiser campaign costs depend on the task format, quantity, reward, campaign schedule and any applicable platform charges. The amount and relevant allocation are presented during campaign setup and checkout before the advertiser confirms payment.'],
-      ['Payment verification', 'A subscription or campaign is activated only after the payment has been verified and the relevant account or campaign checks are complete. A payment attempt, pending transaction or incomplete checkout does not itself grant access or activate a campaign.'],
-      ['Separate financial records', 'Task rewards, affiliate commissions, advertiser campaign funds, subscriptions and Airtime & Data cash balances are treated as distinct financial activities. They should not be treated as interchangeable wallet balances.'],
     ],
   },
   'affiliate-program': {
