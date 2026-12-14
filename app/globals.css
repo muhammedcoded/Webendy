@@ -1094,3 +1094,54 @@
 .public-advertiser-card>button,.public-tasker-card button{border:0;cursor:pointer;background:#fff;color:#5b21e8;border-radius:10px;min-height:43px;padding:12px 14px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:12px;font-weight:850}
 .public-tasker-card button{background:#5b21e8;color:#fff;display:inline-flex;padding:12px 18px}
 @media(max-width:700px){.public-info-modal{padding:22px 17px;max-height:90dvh}.public-info-columns,.public-plan-cards{grid-template-columns:1fr}.public-hero-actions{gap:7px}.public-hero-actions button,.public-hero-actions a{font-size:10px;padding:0 11px}.public-sidebar-legal{max-width:none}}
+
+/* Approved public homepage: hero above a three-column discovery workspace */
+.public-sidebar{overflow:hidden}
+.public-sidebar nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9cbed transparent;padding-bottom:12px}
+.public-sidebar nav::-webkit-scrollbar,.public-task-list::-webkit-scrollbar{width:6px}
+.public-sidebar nav::-webkit-scrollbar-thumb,.public-task-list::-webkit-scrollbar-thumb{background:#ded5ee;border-radius:10px}
+.public-sidebar-bottom{flex:0 0 auto;margin-top:0;max-height:42vh;overflow-y:auto}
+.public-content-grid{grid-template-columns:minmax(260px,.86fr) minmax(410px,1.32fr) minmax(330px,1.08fr);gap:12px;align-items:stretch}
+.public-grid-hero{grid-column:1/-1;min-height:210px;margin-bottom:4px}
+.public-column-panel{min-width:0;height:100%;padding:14px}
+.public-task-panel{display:flex;flex-direction:column;min-height:0}
+.public-task-list{display:grid;max-height:430px;overflow-y:auto;overflow-x:hidden;padding-right:3px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9cbed transparent}
+.public-task-row{gap:8px;padding:10px 2px}
+.public-task-row>svg:last-child{color:#8b82a0;flex:0 0 auto}
+.public-task-info b{font-size:11px}
+.public-task-info small{font-size:9px}
+.public-task-row>strong{font-size:10px;padding:6px 8px}
+.public-section-search,.public-category-select{height:38px;min-width:0;display:flex;align-items:center;gap:8px;padding:0 10px;border:1px solid #dedbed;border-radius:10px;background:#fbfaff;color:#7c748f}
+.public-section-search{flex:1}
+.public-section-search input{min-width:0;width:100%;border:0;outline:0;background:transparent;color:#29243d;font-size:11px}
+.public-discovery-toolbar{display:flex;align-items:center;gap:9px;margin:0 0 12px}
+.public-category-select{flex:0 1 42%}
+.public-category-select select{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#302b45;font-size:10px;font-weight:700}
+.public-product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.public-product-image{height:100px}
+.public-product-copy{padding:8px;gap:4px}
+.public-product-copy>b{font-size:10px;min-height:26px}
+.public-product-copy>small{font-size:9px}
+.public-product-copy>strong{font-size:11px;color:#5b21e8}
+.public-product-copy>button{padding:7px 4px;font-size:9px}
+.public-service-grid{grid-template-columns:1fr;gap:8px}
+.public-service-card{display:grid;grid-template-columns:92px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:10px;row-gap:4px;padding:8px}
+.public-service-card .service-card-symbol{grid-column:1;grid-row:1/5;height:82px;align-self:center}
+.public-service-card>b,.public-service-card>small,.public-service-card>p,.public-service-card>div{grid-column:2}
+.public-service-card>b{font-size:11px}
+.public-service-card>small{font-size:9px}
+.public-service-card>p{font-size:9px;min-height:0}
+.public-service-card>div strong{font-size:10px}
+.public-service-card>div button{font-size:9px;padding:6px 8px}
+.public-pagination{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-top:12px;padding-top:10px;border-top:1px solid #f0edf5}
+.public-pagination>span{font-size:9px;color:#716b81;white-space:nowrap}
+.public-pagination>div{display:flex;align-items:center;gap:4px}
+.public-pagination button{width:28px;height:28px;border:1px solid #e7e2ef;border-radius:8px;background:#fff;color:#514b62;font-size:10px;font-weight:750}
+.public-pagination button.active{background:#5b21e8;border-color:#5b21e8;color:#fff}
+.public-pagination button:disabled{opacity:.4;cursor:not-allowed}
+.public-error{grid-column:1/-1}
+.public-home-footer{grid-column:1/-1}
+@media(max-width:1450px){.public-content-grid{grid-template-columns:minmax(230px,.82fr) minmax(360px,1.25fr) minmax(290px,1fr)}.public-content{padding-left:16px;padding-right:16px}.public-panel{padding:12px}.public-panel-heading h2{font-size:14px}.public-pagination>span{font-size:8px}.public-pagination button{width:25px;height:26px}}
+@media(max-width:1120px){.public-content-grid{grid-template-columns:1fr 1fr}.public-grid-hero,.public-home-footer,.public-error{grid-column:1/-1}.public-task-panel{grid-column:1/-1}.public-task-list{max-height:300px}.public-service-grid{grid-template-columns:1fr 1fr}.public-service-card{display:flex}.public-service-card .service-card-symbol{height:90px}}
+@media(max-width:760px){.public-content-grid{grid-template-columns:1fr;gap:12px}.public-grid-hero,.public-home-footer,.public-error,.public-task-panel{grid-column:1}.public-grid-hero{min-height:220px}.public-task-list{max-height:340px}.public-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-product-image{height:125px}.public-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-service-card{display:flex}.public-service-card .service-card-symbol{height:90px}.public-discovery-toolbar{gap:7px}.public-category-select{flex-basis:42%}.public-pagination{flex-wrap:wrap}.public-sidebar-bottom{max-height:38vh}}
+@media(max-width:420px){.public-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.public-service-grid{grid-template-columns:1fr}.public-service-card{display:grid;grid-template-columns:82px minmax(0,1fr)}.public-service-card .service-card-symbol{grid-column:1;grid-row:1/5;height:78px}.public-category-select{flex-basis:45%;padding:0 7px}.public-section-search{padding:0 7px}.public-pagination>span{white-space:normal}}
