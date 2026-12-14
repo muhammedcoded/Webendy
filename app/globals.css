@@ -1277,3 +1277,42 @@
 .market-product-first-card>.marketplace-product-body .market-product-whatsapp{order:5}
 @media(max-width:760px){.marketplace-public-grid .market-public-photo{height:160px}.market-product-first-card>.market-product-image-button{height:160px}}
 @media(max-width:480px){.marketplace-public-grid .market-public-photo{height:140px}.marketplace-public-grid .market-public-card-copy{padding:10px}.marketplace-public-grid .market-public-card-copy>b{font-size:12px}.market-product-first-card>.market-product-image-button{height:140px}.market-product-first-card>.marketplace-product-body{padding:10px}.market-product-first-card>.marketplace-product-body h3{font-size:12px}}
+
+
+/* December 14 corrections: visible product details, image gallery and task admin controls */
+.public-marketplace-page .marketplace-public-grid>article{display:flex;flex-direction:column;min-width:0}
+.public-marketplace-page .market-public-photo{display:block;position:relative;flex:0 0 auto;z-index:0}
+.public-marketplace-page .market-public-photo img{display:block;position:static;width:100%;height:100%;object-fit:contain;background:#fff}
+.public-marketplace-page .market-public-card-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:8px;background:#fff;padding:13px}
+.public-marketplace-page .market-public-card-copy>b,.public-marketplace-page .market-public-card-copy>strong,.public-marketplace-page .market-public-card-copy>.market-sold-by{position:static;display:block;order:initial;visibility:visible;opacity:1;color:#28213f}
+.public-marketplace-page .market-public-card-copy>strong{color:#168052}
+.public-marketplace-page .market-public-card-copy>.market-sold-by{font-size:10px;color:#777187}
+.public-market-page .market-public-detail-image{height:min(52vh,480px)}
+.market-public-overlay .market-public-detail-image{height:min(52vh,480px);background:#f7f5fa}
+.market-public-overlay .market-public-detail-image img{object-fit:contain}
+.market-gallery-thumbnails{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.market-gallery-thumbnails button{width:58px;height:58px;padding:3px;border:1px solid #e8e2ef;border-radius:9px;background:#fff;overflow:hidden;cursor:pointer}
+.market-gallery-thumbnails button.active{border:2px solid #6025e7;box-shadow:0 0 0 2px #6025e71a}
+.market-gallery-thumbnails img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.platform-task-bulkbar{display:flex;align-items:center;gap:14px;padding:10px 12px;margin:10px 0;border:1px solid #ece7f2;border-radius:10px;background:#faf9fc;font-size:12px;color:#655d73}
+.platform-task-bulkbar label{display:flex;align-items:center;gap:8px;font-weight:750}
+.platform-task-bulkbar span{margin-right:auto}
+.platform-task-bulkbar input,.platform-task-list td input[type=checkbox]{width:16px;height:16px;accent-color:#6126e8}
+.admin-confirm-backdrop{position:fixed;inset:0;z-index:500;background:#17102c99;display:grid;place-items:center;padding:18px}
+.admin-confirm-dialog{width:min(100%,420px);padding:25px;border-radius:16px;background:#fff;box-shadow:0 24px 80px #160d3033;text-align:center}
+.admin-confirm-icon{width:48px;height:48px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:#fff0ef;color:#c43b36}
+.admin-confirm-dialog h3{font-size:18px;margin:0 0 8px;color:#211b35}
+.admin-confirm-dialog p{font-size:12px;line-height:1.6;color:#777187;margin:0 0 20px}
+.admin-confirm-dialog>div:last-child{display:flex;justify-content:center;gap:9px}
+@media(max-width:600px){.platform-task-bulkbar{flex-wrap:wrap}.platform-task-bulkbar span{margin-right:0}.market-gallery-thumbnails button{width:48px;height:48px}}
+/* Ensure marketplace product text never overlays product photography in either dashboard or public views. */
+.customer-page .marketplace-product-card{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.customer-page .marketplace-product-card .marketplace-product-image{position:relative;flex:0 0 auto}
+.customer-page .marketplace-product-card .marketplace-product-body{position:relative;display:flex;flex-direction:column;background:#fff;z-index:1}
+.customer-page .marketplace-product-card .marketplace-product-body h3,.customer-page .marketplace-product-card .marketplace-product-body p,.customer-page .marketplace-product-card .marketplace-product-footer{position:static;display:block;opacity:1;visibility:visible}
+
+/* Completed task marker uses a warm amber tone and retains its completion timestamp. */
+.task-status.completed-warning{background:#fff4d9;color:#a65a08;border:1px solid #f6dfaa;font-weight:800}
+
+/* Spotify task controls: playback and completion are deliberately separate actions. */
+.task-spotify-play-circle{width:68px!important;height:68px;min-height:68px!important;border-radius:50%!important;padding:8px!important;display:flex;flex-direction:column;gap:2px;margin:10px auto 8px;box-shadow:0 5px 16px #5b21e833}.task-spotify-play-circle svg{flex:none}.task-spotify-play-circle span{font-size:9px;line-height:1.1}.task-spotify-play-circle:disabled{opacity:.6}.task-music-player .task-complete-button{margin-top:10px;background:#16824f;color:#fff;border:0;border-radius:9px}.task-music-player .task-complete-button:disabled{opacity:.45;cursor:not-allowed}
