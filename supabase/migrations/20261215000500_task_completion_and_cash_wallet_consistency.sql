@@ -146,7 +146,7 @@ begin
   end;
 
   if v_watched < v_required then
-    raise exception 'The required task duration has not been completed. Watched: %; required: %.', v_watched, v_required;
+    raise exception 'The required task duration has not been completed. Watched: ' || v_watched || 's; required: ' || v_required || 's.';
   end if;
   if extract(epoch from (now() - v_assignment.created_at)) < v_required then
     raise exception 'Please complete the required task duration before claiming your reward.';
@@ -443,13 +443,8 @@ begin
 end;
 $$;
 
--- The existing production function has a different return type. PostgreSQL cannot
--- change a function return type with CREATE OR REPLACE, so drop this exact signature
--- first, then recreate it below. Its execute grants are restored after creation.
-drop function if exists public.review_platform_task(uuid, boolean, text);
-
 -- Staff-approved platform submissions also need a withdrawable earnings amount.
-create function public.review_platform_task(
+create or replace function public.review_platform_task(
   p_assignment_id uuid,
   p_approve boolean,
   p_note text default null
