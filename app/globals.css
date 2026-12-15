@@ -1316,3 +1316,11 @@
 
 /* Spotify task controls: playback and completion are deliberately separate actions. */
 .task-spotify-play-circle{width:68px!important;height:68px;min-height:68px!important;border-radius:50%!important;padding:8px!important;display:flex;flex-direction:column;gap:2px;margin:10px auto 8px;box-shadow:0 5px 16px #5b21e833}.task-spotify-play-circle svg{flex:none}.task-spotify-play-circle span{font-size:9px;line-height:1.1}.task-spotify-play-circle:disabled{opacity:.6}.task-music-player .task-complete-button{margin-top:10px;background:#16824f;color:#fff;border:0;border-radius:9px}.task-music-player .task-complete-button:disabled{opacity:.45;cursor:not-allowed}
+
+/* Webendy public homepage marketplace: keep product information below, never overlaid on the image. */
+.public-product-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;background:#fff!important;position:relative!important}
+.public-product-card .public-product-image{position:relative!important;inset:auto!important;display:grid!important;flex:0 0 auto!important;width:100%!important;height:170px!important;min-height:170px!important;overflow:hidden!important;border-radius:0!important}
+.public-product-card .public-product-image img{position:static!important;display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.public-product-card .public-product-copy{position:static!important;inset:auto!important;transform:none!important;display:grid!important;flex:1 0 auto!important;width:100%!important;padding:12px!important;background:#fff!important;color:#201c36!important;z-index:1!important}
+.public-product-card .public-product-copy>b,.public-product-card .public-product-copy>small,.public-product-card .public-product-copy>strong,.public-product-card .public-product-copy>button{position:static!important;color:inherit}
+.public-product-card .public-product-copy>strong{color:#138342!important}
