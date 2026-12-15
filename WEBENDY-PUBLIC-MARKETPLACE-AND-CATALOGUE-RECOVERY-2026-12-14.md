@@ -10,7 +10,7 @@
 ## Database migration
 Apply `supabase/migrations/20261214000300_public_catalogue_permissions_and_schema_safety.sql` in Supabase SQL Editor. It ensures the public catalogue columns exist and grants anonymous read access only to published businesses, products, services, verified provider profiles and published editorial content.
 
-The service image gallery migration `20261214000200_service_listing_multiple_images.sql` must also be applied if it has not already been applied.
+The service image gallery migration `20261214000250_service_listing_multiple_images.sql` must also be applied if it has not already been applied.
 
 ## Task earning review
 - Admin task creation currently inserts directly into `public.platform_tasks`, validates required destination URLs, positive rewards, positive task quantity, and a Spotify track URL plus non-zero listening duration for Music Task.
